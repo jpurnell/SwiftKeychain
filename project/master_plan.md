@@ -70,6 +70,7 @@ Sources/SwiftKeychain/
 - [x] 0.2.0: user presence (`SecAccessControl`, `LAContext` prompt), `cancelled` and `authenticationFailed`,
       `InMemoryKeychain(presence:)`; SwiftIdentity 0.8.0's keys from bytes documented
 - [x] 0.3.0: `KeychainItem.label`; `presenceReuse` on both stores and `endPresenceReuse()`
+- [x] 0.4.0: `OAuth` trait requires swift-oauth `from: "1.0.0-beta.18"` (was beta.9); lockfile moved; no source change
 - [ ] Consumers moved onto the package: **PRs open, not merged** — SwiftPushInbox #1, SwiftMCPClient #4,
       FleetWatch #24 (including the Reporter, now on macOS 14). Marked done when each is merged and
       checked on real data.
@@ -118,4 +119,4 @@ Sources/SwiftKeychain/
 
 ---
 
-**Last Updated:** 2026-10-28 (1.0.0-beta.1 planned, gated on FleetWatch's notarized checks. Earlier the same day, 0.3.0: label and presence reuse; type table, layout, status and roadmap reconciled; the consumer migrations un-struck and marked as open PRs, not merged; the signed-app prompt check added; the package split recorded as declined. Earlier the same day, 0.2.0: user presence; type table, status and roadmap reconciled. Earlier the same day, 0.1.1: atomic `add` and the key-creation race; type table and roadmap reconciled. Earlier, 2026-10-27, 0.1.0 released: the layout and type table reconciled with what shipped; the proposal moved to completed. Earlier the same day: the core, `KeychainKey` and both conformances built, and the gate taught traits.)
+**Last Updated:** 2026-12-09 (0.4.0: swift-oauth floor raised to 1.0.0-beta.18 and the lockfile moved; status reconciled. Earlier, 2026-10-28: 1.0.0-beta.1 planned, gated on FleetWatch's notarized checks. Earlier the same day, 0.3.0: label and presence reuse; type table, layout, status and roadmap reconciled; the consumer migrations un-struck and marked as open PRs, not merged; the signed-app prompt check added; the package split recorded as declined. Earlier the same day, 0.2.0: user presence; type table, status and roadmap reconciled. Earlier the same day, 0.1.1: atomic `add` and the key-creation race; type table and roadmap reconciled. Earlier, 2026-10-27, 0.1.0 released: the layout and type table reconciled with what shipped; the proposal moved to completed. Earlier the same day: the core, `KeychainKey` and both conformances built, and the gate taught traits.)

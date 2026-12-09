@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-09
+
+### Breaking for apps that enable a trait
+
+- **The `OAuth` trait now needs swift-oauth 1.0.0-beta.18** (the requirement was `from:
+  "1.0.0-beta.9"`; it is `from: "1.0.0-beta.18"`, still an open range). beta.18 is source-breaking
+  for anything that uses swift-oauth's DPoP or JWS code, and `KeychainClientStorage` is not
+  affected (it only implements `OAuthClientStorage`; no source change was needed here). What an
+  app that enables `OAuth` takes on with it: DPoP proofs and request objects are signed ES384, not
+  ES256, so a token bound to a P-256 key stops working; compact JWS, DPoP and request-object code
+  goes through the SwiftSigning package (an app that builds signers or key rings adds
+  `SwiftSigning` to its own manifest); base64url with padding is refused; swift-crypto must allow
+  5.2.0 or later. ES384 is refused after 2027-06-08. swift-oauth's CHANGELOG has the full list.
+- An app that enables neither trait is unaffected: the core still depends on Foundation and
+  Security only, and nothing is resolved for a disabled trait.
+
+### Changed
+
+- The resolved dependency set moved with it (`Package.resolved` is tracked): swift-oauth
+  1.0.0-beta.9 to 1.0.0-beta.18, swift-identity 0.7.1 to 0.16.0, swift-cli-kit-auth 0.4.0 to
+  0.8.0 (the `CLIAuth` trait; 0.8.0's own notes say nothing public was removed since 0.7.0),
+  swift-cli-kit 2.5.1 to 3.0.3, swift-crypto 3.15.1 to 5.2.0, plus SwiftSigning 0.3.0 and
+  SwiftSecureFileStore 1.0.0 (new, from swift-oauth). Nothing in this package calls
+  swift-identity, so its 0.15.0 passphrase change (`pbkdf2-sha512-c1`, `roundFloor` as a decode
+  floor only) does not reach it.
+- Verified: build and tests pass with no trait (51 tests), `OAuth` (61), `CLIAuth` (59) and both
+  (69), on Swift 6.4.3. No test assertion changed.
+
 ## [0.3.0] - 2026-10-28
 
 ### Added
@@ -101,7 +129,8 @@ The first release. Closes Stack Map gap #7, "Keychain credential store".
 - Traits `OAuth` and `CLIAuth`, off by default, for the swift-oauth and swift-cli-kit-auth
   conformances.
 
-[Unreleased]: https://github.com/jpurnell/SwiftKeychain/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/jpurnell/SwiftKeychain/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/jpurnell/SwiftKeychain/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/jpurnell/SwiftKeychain/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/jpurnell/SwiftKeychain/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/jpurnell/SwiftKeychain/compare/v0.1.0...v0.1.1

@@ -19,7 +19,7 @@ let package = Package(
         .trait(name: "CLIAuth", description: "KeychainTokenCache, for swift-cli-kit-auth's TokenCache."),
     ],
     dependencies: [
-        .package(url: "https://github.com/jpurnell/swift-oauth.git", from: "1.0.0-beta.9"),
+        .package(url: "https://github.com/jpurnell/swift-oauth.git", from: "1.0.0-beta.18"),
         .package(url: "https://github.com/jpurnell/swift-cli-kit-auth.git", from: "0.4.0"),
         // For `swift package generate-documentation`. No target links it, so a package that
         // depends on this one doesn't resolve it.
